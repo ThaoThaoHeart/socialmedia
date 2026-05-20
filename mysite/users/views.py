@@ -1,7 +1,7 @@
 from hashlib import new
 from tkinter import EW
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login
 from .forms import LoginForm, UserRegistartionForm
 from django.contrib.auth.decorators import login_required
@@ -10,7 +10,14 @@ from .forms import UserEditForm, ProfileEditForm
 from posts.models import Post
 
 
+def home_redirect(request):
+    if request.user.is_authenticated:
+        return redirect('feed')
+    return redirect('login')
+
+
 def user_login(request):
+    error_message = None
     if request.method == "POST":
         form = LoginForm(request.POST)
         if form.is_valid():
@@ -19,13 +26,13 @@ def user_login(request):
                 request, username=data['username'], password=data['password'])
             if user is not None:
                 login(request, user)
-                return HttpResponse("user authenticated and logged in")
+                return redirect('feed')
             else:
-                return HttpResponse('Invalid credentials')
+                error_message = 'Invalid username or password.'
 
     else:
         form = LoginForm()
-    return render(request, 'users/login.html', {'form': form})
+    return render(request, 'users/login.html', {'form': form, 'error_message': error_message})
 
 
 @login_required

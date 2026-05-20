@@ -1,4 +1,8 @@
 {% extends 'users/base.html' %}
 {% block body %}
-<h1>Registration successful</h1>
+<div class="m-10">
+	<h1 class="text-2xl font-bold mb-4">Registration successful</h1>
+	<p class="mb-3"><a class="text-indigo-500" href="{% url 'login' %}">Log in to your account</a></p>
+	<p><a class="text-indigo-500" href="{% url 'register' %}">Create another account</a></p>
+</div>
 {% endblock %}
