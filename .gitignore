@@ -11,4 +11,7 @@ node_modules/
 .venv
 .env
 *.txt
-media/*.png
+
+# Media files
+mysite/media/
+staticfiles/
