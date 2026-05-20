@@ -7,7 +7,7 @@ from .forms import LoginForm, UserRegistartionForm
 from django.contrib.auth.decorators import login_required
 from .models import Profile
 from .forms import UserEditForm, ProfileEditForm
-from posts.models import Post
+# from posts.models import Post
 
 
 def user_login(request):
